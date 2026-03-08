@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Siege Chess: Human vs Bot</title>
+  <style>
+    :root {
+      /* Theme 1: Dungeon (Default) */
+      --bg-0: #0b0a0a;
+      --bg-1: #171311;
+      --panel: #1d1814;
+      --panel-line: #5a3b1f;
+      --text: #e8d7ba;
+      --accent: #d4a751;
+      --accent-2: #ff6a1a;
+      --button-bg: #3f2c1c;
+      --button-text: #f2e4cf;
+      --button-hover: #523521;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 560px at 10% 10%, #2a1f1a 0%, transparent 60%),
+        radial-gradient(900px 500px at 90% 80%, #302018 0%, transparent 60%),
+        linear-gradient(140deg, var(--bg-1), var(--bg-0) 70%);
+      font-family: "Cinzel", "Georgia", serif;
+      padding: 14px;
+      transition: background 0.8s ease, color 0.8s ease;
+      overflow: hidden;
+    }
+
+    body.theme-sky {
+      /* Theme 2: Peaceful Sky */
+      --bg-0: #cde3ff;
+      --bg-1: #f4f8ff;
+      --panel: #f7f4ec;
+      --panel-line: #dcd6c8;
+      --text: #273040;
+      --accent: #66a8ff;
+      --accent-2: #ff8b8b;
+      --button-bg: #e9e2d6;
+      --button-text: #273040;
+      --button-hover: #dcd5c8;
+      background:
+        radial-gradient(1200px 560px at 10% 10%, #ffffff 0%, transparent 60%),
+        radial-gradient(900px 500px at 90% 80%, #cbdcf7 0%, transparent 60%),
+        linear-gradient(140deg, var(--bg-1), var(--bg-0) 70%);
+    }
+
+    .wrap {
+      width: min(96vw, 1180px);
+      z-index: 10;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--panel-line);
+      background: color-mix(in srgb, var(--panel) 84%, transparent 16%);
+      backdrop-filter: blur(8px);
+      transition: all 0.8s ease;
+    }
+
+    .title {
+      font-size: clamp(18px, 2.3vw, 30px);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      transition: color 0.8s ease;
+    }
+
+    .subtitle {
+      margin-top: 3px;
+      color: var(--accent);
+      font-size: clamp(11px, 1.4vw, 14px);
+      transition: color 0.8s ease;
+    }
+
+    .meta {
+      text-align: right;
+      font-size: clamp(12px, 1.8vw, 16px);
+      line-height: 1.35;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .theme-toggle {
+      background: var(--button-bg);
+      border: 1px solid var(--panel-line);
+      color: var(--button-text);
+      font-family: "Cinzel", "Georgia", serif;
+      padding: 6px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.4s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .theme-toggle:hover {
+      background: var(--button-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    canvas {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      display: block;
+      border-radius: 8px;
+      border: 2px solid var(--panel-line);
+      box-shadow:
+        0 40px 60px rgb(0 0 0 / 60%),
+        0 0 30px rgb(0 0 0 / 10%) inset;
+      transition: border 0.8s ease;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="wrap">
+    <section class="hud">
+      <div>
+        <div class="title" id="status">Wizard's Chess</div>
+        <div class="subtitle">You are White. Command your pieces wisely.</div>
+      </div>
+      <div class="meta">
+        <div id="meta">Bot: idle</div>
+        <button id="themeToggle" class="theme-toggle">Switch Theme</button>
+      </div>
+    </section>
+    <canvas id="game" width="1200" height="800" aria-label="Wizard's chess game, human versus bot"></canvas>
+  </main>
+
+  <!-- Import map for Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+        "@tweenjs/tween.js": "https://unpkg.com/@tweenjs/tween.js@23.1.1/dist/tween.esm.js"
+      }
+    }
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
